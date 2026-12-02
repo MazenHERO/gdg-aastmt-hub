@@ -1,0 +1,22 @@
+{
+  "id": "./",
+  "name": "GDG Recap Studio",
+  "short_name": "GDG Recap",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f6f8fc",
+  "theme_color": "#f6f8fc",
+  "icons": [
+    {
+      "src": "./apple-touch-icon.png",
+      "sizes": "180x180",
+      "type": "image/png"
+    },
+    {
+      "src": "./gdg-mark.png",
+      "sizes": "256x256",
+      "type": "image/png"
+    }
+  ]
+}

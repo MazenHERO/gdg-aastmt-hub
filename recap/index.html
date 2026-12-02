@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#f6f8fc">
+<title>GDG Recap Studio</title><link rel="icon" href="./gdg-mark.png">
+<link rel="manifest" href="./manifest.webmanifest">
+<link rel="apple-touch-icon" href="./apple-touch-icon.png">
+<link rel="stylesheet" href="./studio.css?v=1.0.6">
+<script type="module" src="./studio.mjs?v=1.0.6"></script>
+</head>
+<body>
+<header><a class="brand" href="./"><img class="mark" src="./gdg-mark.png" alt=""> GDG <span>Recap Studio</span></a><div class="header-actions"><a class="hub-link" href="../" aria-label="Back to GDG AASTMT Hub">GDG Hub</a><button id="app-theme" class="quiet theme-icon" type="button" aria-label="Switch studio to dark mode" title="Switch studio to dark mode"><span class="theme-moon" aria-hidden="true">&#9789;</span><span class="theme-sun" aria-hidden="true">&#9728;&#65038;</span></button><button id="history" class="quiet" type="button">Recap history</button></div></header>
+<main>
+<section class="intro"><div class="spectrum" aria-hidden="true"><i></i><i></i><i></i><i></i></div><h1>Make a session recap.</h1><p>Upload the session album and turn its best moments into one branded collage.</p></section>
+<div class="workspace">
+<section class="panel input-panel" aria-labelledby="session-heading">
+<h2 id="session-heading">Session details</h2>
+<form id="session" method="dialog">
+<label>Session name<input id="title" required maxlength="85" placeholder="e.g. Build with Docker"></label>
+<div class="fields"><label>Session date<input id="date" type="date" required></label><label>Your name<input id="author" maxlength="60" placeholder="Optional"></label></div>
+<label>Session highlight<input id="highlight" maxlength="220" placeholder="What did attendees do or learn?"></label>
+<label>Slides or resources link<input id="resource" type="url" maxlength="450" placeholder="Optional"></label>
+<div class="upload" id="drop"><label for="files"><span class="upload-icon" aria-hidden="true">＋</span><strong>Add session photos</strong><span>Choose files or drop them here</span></label><input id="files" type="file" disabled accept="image/*" multiple aria-label="Add session photos"></div>
+<p id="photo-count" class="hint">Add at least 4 photos for a full collage.</p>
+<div id="photos" class="photos"></div>
+<label>Collage size<select id="count"><option value="auto">Auto · 4 or 5 photos</option><option value="4">4 photos</option><option value="5">5 photos</option></select></label>
+<label class="check" id="ai-label" hidden><input type="checkbox" id="use-ai"> Use GPT to select photos and draft copy</label>
+<button class="primary" id="generate" disabled>Generate recap</button>
+<p id="generate-status" class="hint" role="status" aria-live="polite">Starting the studio...</p>
+<p id="recovery-status" class="hint" role="status"></p>
+</form>
+</section>
+<section class="panel preview-panel" aria-labelledby="preview-heading">
+<div class="panel-heading"><h2 id="preview-heading">Recap preview</h2><div class="preview-actions"><span id="badge">Awaiting photos</span><button id="collage-theme" class="quiet theme-icon" type="button" aria-label="Switch collage to dark mode" title="Switch collage to dark mode"><span class="theme-moon" aria-hidden="true">&#9789;</span><span class="theme-sun" aria-hidden="true">&#9728;&#65038;</span></button></div></div>
+
+<div id="editor-layout" class="editor-layout">
+<div class="canvas-frame">
+<div id="empty"><div class="mock" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div><strong>Your collage will appear here</strong><span>Review the photos and captions before sharing.</span></div>
+<img id="export-logo" src="./gdg-mark.png" alt="" hidden><div id="preview-art" class="preview-art" hidden><canvas id="art" width="1080" height="1350" aria-label="Generated GDG collage" hidden></canvas><div id="photo-targets" role="group" aria-label="Photos in the collage" hidden></div></div>
+</div>
+<div id="photo-editor" hidden>
+<p class="current-photo" id="current-photo"></p><p class="hint">Hover over or tap a photo to edit it.</p>
+<div id="photo-tools"><div class="fields"><label>Swap photo<select id="swap"></select></label><button id="featured" class="quiet" type="button">Make featured</button></div>
+<div class="fields"><label>Horizontal crop<input id="crop-x" type="range" min="0" max="100" value="50"></label><label>Vertical crop<input id="crop-y" type="range" min="0" max="100" value="50"></label></div><label><span class="zoom-label">Zoom <output id="crop-zoom-value" for="crop-zoom">100%</output></span><input id="crop-zoom" type="range" min="100" max="220" value="100"></label></div>
+</div>
+</div>
+<p id="status" role="status" aria-live="polite"></p>
+<div id="result" hidden>
+<div class="actions"><button id="download" class="primary">Download PNG</button><button id="share-png" class="quiet" hidden>Share PNG</button><button id="save" class="quiet">Save to history</button></div>
+<label>Social caption<textarea id="social" rows="4" maxlength="2000"></textarea></label><button class="quiet copy" data-copy="social">Copy social caption</button>
+<label>WhatsApp message<textarea id="whatsapp" rows="4" maxlength="2000"></textarea></label><button class="quiet copy" data-copy="whatsapp">Copy WhatsApp message</button>
+</div>
+</section>
+</div>
+</main>
+<dialog id="history-dialog"><div class="panel-heading"><h2>Recap history</h2><form method="dialog"><button class="quiet">Close</button></form></div><p id="history-note"></p><form id="connect" hidden><label>Team access code<input id="code" type="password" autocomplete="current-password"></label><button class="quiet">Connect to team</button></form><div id="history-items"></div></dialog>
+</body>
+</html>
