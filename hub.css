@@ -60,8 +60,8 @@ h1 { margin: 14px 0 9px; font-size: clamp(2.65rem, 5.6vw, 5.15rem); line-height:
 .tile-green { background: #34a853; top: 20%; right: 13%; transform: rotate(12deg); }
 .tile-yellow { background: #fbbc04; bottom: 18%; right: 18%; transform: rotate(-13deg); }
 .tile-blue { background: #4285f4; bottom: 17%; left: 23%; transform: rotate(14deg); }
-.apps { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 17px; margin-top: 19px; }
-.app-card { min-width: 0; overflow: hidden; background: var(--surface); border: 1px solid var(--line); border-radius: 22px; box-shadow: 0 12px 30px #24487712; }
+.apps { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 17px; margin-top: 19px; }
+.app-card { display: flex; flex-direction: column; min-width: 0; overflow: hidden; background: var(--surface); border: 1px solid var(--line); border-radius: 22px; box-shadow: 0 12px 30px #24487712; }
 .card-media { position: relative; height: clamp(150px, 19vw, 216px); overflow: hidden; }
 .playground .card-media { background: radial-gradient(ellipse at 65% 0%, #e4f6eb, transparent 75%), #c6e6d4; }
 .screen { position: absolute; width: 88%; top: 16%; left: 6%; margin: 0; overflow: hidden; border: 3px solid white; border-radius: 12px; box-shadow: 0 12px 28px #18553747; }
@@ -79,15 +79,33 @@ h1 { margin: 14px 0 9px; font-size: clamp(2.65rem, 5.6vw, 5.15rem); line-height:
 .collage-lines { display: grid; gap: 4px; margin-top: 7px; }
 .collage-lines i { width: 69%; height: 4px; border-radius: 4px; background: #4c5e7a; }
 .collage-lines i:last-child { width: 39%; background: #a5b1c4; }
-.card-copy { padding: clamp(17px, 2.6vw, 27px); }
+.tracker .card-media { background: radial-gradient(ellipse at 70% 0%, #fff7dd, transparent 75%), #fbe4a4; }
+.stamp-card-mock { position: absolute; top: 14%; left: 50%; width: min(74%, 245px); transform: translateX(-50%) rotate(-3deg); padding: 12px 14px; border-radius: 14px; background: #fff; border: 1px solid #ecd89a; box-shadow: 0 14px 28px #5f450630; }
+.stamp-card-mock .spectrum { gap: 3px; }
+.stamp-card-mock .spectrum i { flex: 1; height: 3px; }
+.stamp-card-lines { display: grid; gap: 4px; margin-top: 9px; }
+.stamp-card-lines i { width: 64%; height: 5px; border-radius: 4px; background: #263958; }
+.stamp-card-lines i:last-child { width: 38%; background: #9aa8be; }
+.stamp-dots { display: grid; grid-template-columns: repeat(5, 1fr); gap: 6px; margin-top: 12px; }
+.stamp-dots i { aspect-ratio: 1; border-radius: 50%; border: 2px dashed #c8d6ec; }
+.stamp-dots i.on { border: none; }
+.stamp-dots i.blue { background: #4285f4; }
+.stamp-dots i.red { background: #ea4335; }
+.stamp-dots i.yellow { background: #fbbc04; }
+.stamp-dots i.green { background: #34a853; }
+.card-copy { flex: 1; display: flex; flex-direction: column; padding: clamp(17px, 2.6vw, 27px); }
 .stage { color: #207445; font-weight: 700; margin: 0 0 4px; font-size: .88rem; }
+.tracker .stage { color: #9a5d00; }
 .recap .stage { color: var(--blue); }
 h2 { margin: 0; font-size: clamp(1.58rem, 2.6vw, 2.18rem); letter-spacing: -.054em; }
 .card-copy > p:not(.stage) { max-width: 32rem; margin: 6px 0 13px; color: var(--muted); }
-.card-link { display: inline-flex; min-height: 44px; align-items: center; color: var(--blue); font-weight: 700; text-underline-offset: 4px; }
+.card-link { display: inline-flex; min-height: 44px; align-items: center; margin-top: auto; color: var(--blue); font-weight: 700; text-underline-offset: 4px; }
 .card-link:hover { color: #113788; }
 .storage-note { margin: 17px 0 0; color: var(--muted); font-size: .9rem; }
 footer { padding: 16px 0 25px; color: var(--muted); border-top: 1px solid var(--line); font-size: .9rem; }
+@media (max-width: 860px) {
+  .apps { grid-template-columns: 1fr; }
+}
 @media (max-width: 700px) {
   .site-header, main, footer { width: calc(100% - 24px); }
   .site-header { flex-wrap: wrap; gap: 5px; margin-top: 11px; }
@@ -100,7 +118,5 @@ footer { padding: 16px 0 25px; color: var(--muted); border-top: 1px solid var(--
   .hero-tile { width: 46px; }
   .tile-red { left: 22%; } .tile-green { right: 21%; }
   .tile-blue { left: 28%; } .tile-yellow { right: 24%; }
-  .apps { grid-template-columns: 1fr; }
 }
 @media (max-width: 375px) { .hero-actions { display: grid; } }
-
