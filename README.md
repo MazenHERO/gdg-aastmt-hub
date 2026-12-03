@@ -5,6 +5,7 @@ Website for the GDG AASTMT Cairo chapter. Playground and Recap Studio run on two
 - `playground/` contains the browser build of GDG Playground (also called Session Arena).
 - `recap/` contains the browser build of GDG Recap Studio.
 - **GDG Stamp Tracker** is maintained in its own standalone repository (`MazenHERO/gdg-stamp-tracker`) and deployed to its own URL (`https://mazenhero.github.io/gdg-stamp-tracker/`). The hub links directly to it so tracker releases reach users automatically without copying files between repositories.
+- **GDG Attendance Tracker** is maintained in its own standalone repository (`MazenHERO/gdg-attendance-tracker`) and linked directly (`https://mazenhero.github.io/gdg-attendance-tracker/`).
 - `index.html` and `hub.css` are the shared home page.
 - The Playground home page preview uses the chapter's existing demonstration capture.
 

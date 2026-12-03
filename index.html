@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#f6f8fc">
-  <meta name="description" content="Run live sessions in GDG Playground, track loyalty-card stamps in Stamp Tracker, and create shareable photo collages in Recap Studio.">
+  <meta name="description" content="Run live sessions in GDG Playground, track loyalty-card stamps and attendance, and create shareable photo collages in Recap Studio.">
   <link rel="icon" href="./recap/gdg-mark.png">
   <link rel="stylesheet" href="./hub.css">
   <title>GDG AASTMT Cairo | Session Hub</title>
@@ -19,6 +19,7 @@
     <nav aria-label="GDG apps">
       <a href="./playground/">Playground</a>
       <a href="https://mazenhero.github.io/gdg-stamp-tracker/">Stamp Tracker</a>
+      <a href="https://mazenhero.github.io/gdg-attendance-tracker/">Attendance Tracker</a>
       <a href="./recap/">Recap Studio</a>
     </nav>
   </header>
@@ -27,10 +28,11 @@
       <div class="hero-copy">
         <div class="spectrum" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
         <h1 id="hero-title">GDG Session Hub</h1>
-        <p>Run a live leaderboard, track student loyalty-card stamps during sessions, and turn photos into a shareable recap afterward.</p>
+        <p>Run a live leaderboard, track student stamps and track attendance, and turn photos into a shareable recap afterward.</p>
         <div class="hero-actions">
           <a class="button primary" href="./playground/">Open Playground</a>
           <a class="button secondary" href="https://mazenhero.github.io/gdg-stamp-tracker/">Open Stamp Tracker</a>
+          <a class="button secondary" href="https://mazenhero.github.io/gdg-attendance-tracker/">Open Attendance Tracker</a>
           <a class="button secondary" href="./recap/">Open Recap Studio</a>
         </div>
       </div>
@@ -71,6 +73,22 @@
           <a class="card-link" href="https://mazenhero.github.io/gdg-stamp-tracker/">Open Stamp Tracker</a>
         </div>
       </article>
+      <article class="app-card attendance">
+        <div class="card-media" aria-hidden="true">
+          <div class="attendance-mock">
+            <div class="spectrum"><i></i><i></i><i></i><i></i></div>
+            <div class="att-row"><i></i><span class="att-pill ok">Present</span></div>
+            <div class="att-row"><i></i><span class="att-pill warn">4 Absences</span></div>
+            <div class="att-row"><i></i><span class="att-pill miss">Not recorded</span></div>
+          </div>
+        </div>
+        <div class="card-copy">
+          <p class="stage">Track operations</p>
+          <h2>GDG Attendance Tracker</h2>
+          <p>Sync track sheets, surface missing marks, automate 4-absence warnings, and coordinate dismissal reviews.</p>
+          <a class="card-link" href="https://mazenhero.github.io/gdg-attendance-tracker/">Open Attendance Tracker</a>
+        </div>
+      </article>
       <article class="app-card recap">
         <div class="card-media" aria-hidden="true">
           <div class="collage-shadow"></div>
@@ -88,7 +106,7 @@
         </div>
       </article>
     </section>
-    <p class="storage-note">Playground and Recap Studio save drafts in this browser. Stamp Tracker signs staff into the shared chapter database.</p>
+    <p class="storage-note">Playground and Recap Studio save drafts in this browser. Stamp Tracker and Attendance Tracker sign staff into shared chapter databases.</p>
   </main>
   <footer>GDG AASTMT Cairo</footer>
 </body>

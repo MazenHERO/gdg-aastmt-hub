@@ -60,7 +60,7 @@ h1 { margin: 14px 0 9px; font-size: clamp(2.65rem, 5.6vw, 5.15rem); line-height:
 .tile-green { background: #34a853; top: 20%; right: 13%; transform: rotate(12deg); }
 .tile-yellow { background: #fbbc04; bottom: 18%; right: 18%; transform: rotate(-13deg); }
 .tile-blue { background: #4285f4; bottom: 17%; left: 23%; transform: rotate(14deg); }
-.apps { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 17px; margin-top: 19px; }
+.apps { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 17px; margin-top: 19px; }
 .app-card { display: flex; flex-direction: column; min-width: 0; overflow: hidden; background: var(--surface); border: 1px solid var(--line); border-radius: 22px; box-shadow: 0 12px 30px #24487712; }
 .card-media { position: relative; height: clamp(150px, 19vw, 216px); overflow: hidden; }
 .playground .card-media { background: radial-gradient(ellipse at 65% 0%, #e4f6eb, transparent 75%), #c6e6d4; }
@@ -93,9 +93,20 @@ h1 { margin: 14px 0 9px; font-size: clamp(2.65rem, 5.6vw, 5.15rem); line-height:
 .stamp-dots i.red { background: #ea4335; }
 .stamp-dots i.yellow { background: #fbbc04; }
 .stamp-dots i.green { background: #34a853; }
+.attendance .card-media { background: radial-gradient(ellipse at 25% 0%, #fdeceb, transparent 75%), #f7d2cf; }
+.attendance-mock { position: absolute; top: 13%; left: 50%; width: min(76%, 255px); transform: translateX(-50%) rotate(2deg); padding: 12px 14px; border-radius: 14px; background: #fff; border: 1px solid #ecc2be; box-shadow: 0 14px 28px #701d1629; display: grid; gap: 7px; }
+.attendance-mock .spectrum { gap: 3px; margin-bottom: 2px; }
+.attendance-mock .spectrum i { flex: 1; height: 3px; }
+.att-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.att-row i { flex: 1; height: 6px; border-radius: 4px; background: #3a4f6e; }
+.att-pill { font-size: .68rem; font-weight: 700; padding: 2px 7px; border-radius: 999px; white-space: nowrap; }
+.att-pill.ok { background: #e7f6ed; color: #135c31; }
+.att-pill.warn { background: #fff3cd; color: #6a4a00; }
+.att-pill.miss { background: #edf3ff; color: #174cbd; }
 .card-copy { flex: 1; display: flex; flex-direction: column; padding: clamp(17px, 2.6vw, 27px); }
 .stage { color: #207445; font-weight: 700; margin: 0 0 4px; font-size: .88rem; }
 .tracker .stage { color: #9a5d00; }
+.attendance .stage { color: #a63027; }
 .recap .stage { color: var(--blue); }
 h2 { margin: 0; font-size: clamp(1.58rem, 2.6vw, 2.18rem); letter-spacing: -.054em; }
 .card-copy > p:not(.stage) { max-width: 32rem; margin: 6px 0 13px; color: var(--muted); }
